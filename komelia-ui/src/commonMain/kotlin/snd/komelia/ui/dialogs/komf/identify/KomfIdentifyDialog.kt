@@ -61,6 +61,7 @@ import snd.komelia.ui.dialogs.AppDialog
 import snd.komelia.ui.dialogs.DialogSimpleHeader
 import snd.komelia.ui.dialogs.komf.identify.KomfIdentifyDialogViewModel.ConfigState
 import snd.komelia.ui.dialogs.komf.identify.KomfIdentifyDialogViewModel.IdentificationState
+import snd.komelia.ui.dialogs.komf.identify.KomfIdentifyDialogViewModel.IdentificationState.PostProcessingProgress
 import snd.komelia.ui.dialogs.komf.identify.KomfIdentifyDialogViewModel.IdentificationState.ProgressStatus
 import snd.komelia.ui.dialogs.komf.identify.KomfIdentifyDialogViewModel.IdentificationState.ProgressStatus.RUNNING
 import snd.komelia.ui.dialogs.komf.identify.KomfIdentifyDialogViewModel.IdentificationState.ProviderProgressStatus
@@ -193,7 +194,7 @@ fun IdentificationProgressContent(
         if (error != null) {
             Text(error, color = MaterialTheme.colorScheme.error)
         } else if (state.postProcessing) {
-            ProcessingProgressCard()
+            ProcessingProgressCard(state.postProcessingProgress)
         }
     }
 }
@@ -249,8 +250,13 @@ private fun ProviderProgressCard(progress: ProviderProgressStatus) {
     }
 }
 
+// Without progress (a Komf that does not report it) the bar stays indeterminate.
 @Composable
-private fun ProcessingProgressCard() {
+private fun ProcessingProgressCard(progress: PostProcessingProgress?) {
+    val fraction = progress
+        ?.takeIf { it.totalSteps > 0 }
+        ?.let { (it.completedSteps.toFloat() / it.totalSteps).coerceIn(0f, 1f) }
+
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -263,8 +269,15 @@ private fun ProcessingProgressCard() {
         ) {
             Text(stringResource(Res.string.komf_identify_processing))
             Spacer(Modifier.weight(1f))
+            if (progress != null && fraction != null) {
+                Text("${progress.completedSteps}/${progress.totalSteps} · ${(fraction * 100).toInt()}%")
+            }
         }
-        LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+        if (fraction != null) {
+            LinearProgressIndicator(modifier = Modifier.fillMaxWidth(), progress = { fraction })
+        } else {
+            LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+        }
     }
 }
 

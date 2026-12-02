@@ -116,6 +116,8 @@ class KomfIdentifyDialogViewModel(
         var processingError by mutableStateOf<String?>(null)
             private set
         var postProcessing by mutableStateOf(false)
+        var postProcessingProgress by mutableStateOf<PostProcessingProgress?>(null)
+            private set
 
         fun launchEventCollection(jobId: KomfMetadataJobId) {
             coroutineScope.launch {
@@ -181,6 +183,13 @@ class KomfIdentifyDialogViewModel(
                             }
 
                             KomfMetadataJobEvent.PostProcessingStartEvent -> postProcessing = true
+                            is KomfMetadataJobEvent.PostProcessingProgressEvent -> {
+                                postProcessing = true
+                                postProcessingProgress = PostProcessingProgress(
+                                    completedSteps = event.completedSteps,
+                                    totalSteps = event.totalSteps,
+                                )
+                            }
                             UnknownEvent -> {}
                         }
                     }
@@ -203,6 +212,11 @@ class KomfIdentifyDialogViewModel(
             if (existing != -1) this[existing] = value
             else this.add(value)
         }
+
+        data class PostProcessingProgress(
+            val completedSteps: Int,
+            val totalSteps: Int,
+        )
 
         data class ProviderProgressStatus(
             val provider: KomfProviders,
