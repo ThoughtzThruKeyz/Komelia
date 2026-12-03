@@ -740,6 +740,8 @@
     <string name="komf_processing_merge_genres_desc">if aggregate option is enabled merge genres instead of taking them from first matched result</string>
     <string name="komf_processing_merge_tags">Merge tags</string>
     <string name="komf_processing_merge_tags_desc">Merge tags</string>
+    <string name="komf_processing_prefer_longer_summary">Prefer longer summary</string>
+    <string name="komf_processing_prefer_longer_summary_desc">if aggregate option is enabled use the series and book summaries with the most words instead of taking them from the first matched result</string>
     <string name="komf_processing_cover_settings">Cover settings</string>
     <string name="komf_processing_series_covers">Series covers</string>
     <string name="komf_processing_series_covers_desc">Upload series covers</string>
@@ -873,6 +875,7 @@
     <string name="komf_providers_add">Add provider</string>
     <string name="komf_providers_name_matching_mode">Name matching mode</string>
     <string name="komf_providers_comicvine_client_id">ComicVine client id</string>
+    <string name="komf_providers_metron_api_key">Metron API token</string>
     <string name="komf_providers_mal_client_id">MyAnimeList client id</string>
     <string name="komf_providers_database_download_date">Download date %1$s</string>
     <string name="komf_providers_mangabaka_database">MangaBaka Offline Database</string>
@@ -909,6 +912,8 @@
     <string name="komf_providers_book_release_date">Release date</string>
     <string name="komf_providers_book_summary">Summary</string>
     <string name="komf_providers_book_tags">Tags</string>
+    <string name="komf_providers_book_characters">Characters</string>
+    <string name="komf_providers_book_teams">Teams</string>
     <string name="komf_providers_unset">Unset</string>
     <string name="komf_providers_media_type">Media type</string>
     <string name="komf_providers_author_roles">Author roles</string>
@@ -923,6 +928,7 @@
     <string name="komf_provider_bangumi">Bangumi</string>
     <string name="komf_provider_bookwalker">Bookwalker Global</string>
     <string name="komf_provider_comicvine">ComicVine</string>
+    <string name="komf_provider_metron">Metron</string>
     <string name="komf_provider_hentag">Hentag</string>
     <string name="komf_provider_kodansha">Kodansha US</string>
     <string name="komf_provider_mal">MyAnimeList</string>
