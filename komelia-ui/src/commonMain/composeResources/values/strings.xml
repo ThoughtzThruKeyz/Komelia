@@ -950,7 +950,8 @@
     <string name="komf_identify_confirm">Confirm</string>
     <string name="komf_identify_run_in_background">Run in background</string>
     <string name="komf_reset_series_warning">All series metadata will be reset including field locks and thumbnails uploaded by Komf. \nNo files will be modified. Continue?</string>
-    <string name="komf_reset_library">Rest library metadata</string>
+    <string name="komf_reset_series">Reset series metadata</string>
+    <string name="komf_reset_library">Reset library metadata</string>
     <string name="komf_reset_library_warning">All metadata of all series inside this library will be reset including field locks and thumbnails uploaded by Komf. No files will be modified. Continue?</string>
     <string name="komf_reset_remove_comicinfo">Remove ComicInfo.xml?</string>
     <string name="komf_reset_remove_comicinfo_desc">Requires write access to files</string>

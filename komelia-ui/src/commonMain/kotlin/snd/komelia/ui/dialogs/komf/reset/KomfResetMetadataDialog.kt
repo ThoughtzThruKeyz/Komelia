@@ -19,6 +19,7 @@ import io.github.snd_r.komelia.ui.komelia_ui.generated.resources.komf_reset_libr
 import io.github.snd_r.komelia.ui.komelia_ui.generated.resources.komf_reset_library_warning
 import io.github.snd_r.komelia.ui.komelia_ui.generated.resources.komf_reset_remove_comicinfo
 import io.github.snd_r.komelia.ui.komelia_ui.generated.resources.komf_reset_remove_comicinfo_desc
+import io.github.snd_r.komelia.ui.komelia_ui.generated.resources.komf_reset_series
 import io.github.snd_r.komelia.ui.komelia_ui.generated.resources.komf_reset_series_warning
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
@@ -53,6 +54,7 @@ fun KomfResetSeriesMetadataDialog(
     val viewModelFactory = LocalViewModelFactory.current
     val vm = remember { viewModelFactory.getKomfResetMetadataDialogViewModel(onDismissRequest) }
     ResetDialog(
+        title = stringResource(Res.string.komf_reset_series),
         dialogText = stringResource(Res.string.komf_reset_series_warning),
         removeComicInfo = vm.removeComicInfo,
         onRemoveComicInfoChange = vm::removeComicInfo::set,
@@ -69,6 +71,7 @@ fun KomfResetSeriesMetadataDialog(
     onDismissRequest: () -> Unit,
 ) {
     ResetDialog(
+        title = stringResource(Res.string.komf_reset_series),
         dialogText = stringResource(Res.string.komf_reset_series_warning),
         removeComicInfo = removeComicInfo,
         onRemoveComicInfoChange = onRemoveComicInfoChange,
@@ -93,6 +96,7 @@ fun KomfResetLibraryMetadataDialog(
     val viewModelFactory = LocalViewModelFactory.current
     val vm = remember { viewModelFactory.getKomfResetMetadataDialogViewModel(onDismissRequest) }
     ResetDialog(
+        title = stringResource(Res.string.komf_reset_library),
         dialogText = stringResource(Res.string.komf_reset_library_warning),
         removeComicInfo = vm.removeComicInfo,
         onRemoveComicInfoChange = vm::removeComicInfo::set,
@@ -109,6 +113,7 @@ fun KomfResetLibraryMetadataDialog(
     onDismissRequest: () -> Unit,
 ) {
     ResetDialog(
+        title = stringResource(Res.string.komf_reset_library),
         dialogText = stringResource(Res.string.komf_reset_library_warning),
         removeComicInfo = removeComicInfo,
         onRemoveComicInfoChange = onRemoveComicInfoChange,
@@ -119,6 +124,7 @@ fun KomfResetLibraryMetadataDialog(
 
 @Composable
 fun ResetDialog(
+    title: String,
     dialogText: String,
     removeComicInfo: Boolean,
     onRemoveComicInfoChange: (Boolean) -> Unit,
@@ -130,7 +136,7 @@ fun ResetDialog(
     AppDialog(
         contentPadding = PaddingValues(20.dp),
         modifier = Modifier.widthIn(max = 650.dp),
-        header = { DialogSimpleHeader(stringResource(Res.string.komf_reset_library)) },
+        header = { DialogSimpleHeader(title) },
         content = { DialogContent(dialogText, removeComicInfo, onRemoveComicInfoChange) },
         controlButtons = {
             DialogConfirmCancelButtons(
